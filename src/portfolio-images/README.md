@@ -7,6 +7,8 @@ Use one image per filename stem. Supported lowercase extensions are `.jpg`, `.jp
 | Example filename | Where it appears |
 | --- | --- |
 | `portrait.jpg` | Hero and About Me |
+| `cert-power-bi.jpg` | Power BI Essential Training |
+| `cert-tableau.jpg` | Tableau Essential Training 2026 |
 | `cert-python.jpg` | Introduction to Python |
 | `cert-marketing.jpg` | Marketing Analytics Foundations |
 | `cert-excel.jpg` | Excel: Managing and Analyzing Data |

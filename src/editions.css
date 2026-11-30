@@ -32,7 +32,7 @@
 [data-edition="signal"] .focus-strip { background: #203e37; }
 [data-edition="signal"] .focus-inner > a { justify-content: start; padding-inline: 14px; min-height: 66px; }
 [data-edition="signal"] .section-header h2, [data-edition="signal"] .contact-section h2 { font-weight: 700; letter-spacing: -.081em; }
-[data-edition="signal"] .portrait-panel, [data-edition="signal"] .portrait-panel .photo-upload, [data-edition="signal"] .portrait-panel .upload-placeholder, [data-edition="signal"] .portrait-panel .preview-image { border-radius: 6px; }
+[data-edition="signal"] .portrait-panel, [data-edition="signal"] .portrait-panel .image-slot, [data-edition="signal"] .portrait-panel .image-placeholder, [data-edition="signal"] .portrait-panel .preview-image { border-radius: 6px; }
 [data-edition="signal"] .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
 [data-edition="signal"] .timeline::before { display: none; }
 [data-edition="signal"] .timeline-item { grid-template-columns: 35px 1fr auto; gap: 8px; align-items: center; padding: 14px; border: 1px solid var(--paper-line); border-radius: 6px; background: var(--light); }
@@ -49,9 +49,9 @@
 [data-edition="signal"] .chart-bar { background: linear-gradient(to top, #245c46, #486594); }
 [data-edition="signal"] .chart-column:nth-child(2) .chart-bar { background: linear-gradient(to top, #244f48, #634686); }
 [data-edition="signal"] .project-figure { grid-column: 1; grid-row: 1; }
-[data-edition="signal"] .project-slide, [data-edition="signal"] .certificate, [data-edition="signal"] .certificate :is(.photo-upload,.upload-placeholder,.preview-image) { border-radius: 8px; }
+[data-edition="signal"] .project-slide, [data-edition="signal"] .certificate, [data-edition="signal"] .certificate :is(.image-slot,.image-placeholder,.preview-image) { border-radius: 8px; }
 [data-edition="signal"] .projects-section { background: #143730; }
-[data-edition="signal"] .certificate .upload-placeholder { background-color: #203e42; }
+[data-edition="signal"] .certificate .image-placeholder { background-color: #203e42; }
 [data-edition="signal"] .contact-section { background: linear-gradient(115deg,#103d30,#203e41); text-align: left; }
 [data-edition="signal"] .contact-section :is(.eyebrow,.profile-actions) { justify-content: start; }
 @media (min-width: 1110px) {
@@ -85,7 +85,6 @@
 [data-edition="studio"] .hero-visual { position: absolute; bottom: 34px; right: 0; width: 133px; z-index: 3; }
 [data-edition="studio"] .hero-visual::before { display: none; }
 [data-edition="studio"] .image-frame { aspect-ratio: 1.02; border-radius: 50% 50% 7px 7px; border-color: #fad1cd79; }
-[data-edition="studio"] .portrait-shortcut { padding: 4px 7px; right: 5px; bottom: 5px; }
 [data-edition="studio"] .visual-caption { display: grid; padding-top: 5px; gap: 0; }
 [data-edition="studio"] .visual-caption span:last-child { display: none; }
 [data-edition="studio"] .hero-shell > .slide-controls { margin: 0; }
@@ -95,7 +94,7 @@
 [data-edition="studio"] .pale-section .section-header { border-color: var(--paper-line); }
 [data-edition="studio"] .about-grid { grid-template-columns: minmax(0, 1.32fr) minmax(245px, .68fr); }
 [data-edition="studio"] .portrait-panel { grid-column: 2; grid-row: 1; transform: rotate(2deg); border-radius: 13px; padding: 12px; }
-[data-edition="studio"] .portrait-panel :is(.upload-placeholder,.preview-image) { border-radius: 8px; }
+[data-edition="studio"] .portrait-panel :is(.image-placeholder,.preview-image) { border-radius: 8px; }
 [data-edition="studio"] .about-copy { grid-row: 1; }
 [data-edition="studio"] .projects-section { background: #263d33; }
 [data-edition="studio"] .project-cover { grid-template-columns: 1fr; }
@@ -109,8 +108,8 @@
 [data-edition="studio"] .chart-bar { background: linear-gradient(to top,#245c46,#5c997f); }
 [data-edition="studio"] .chart-column:nth-child(2) .chart-bar { background: linear-gradient(to top,#8b4d62,#bd7384); }
 [data-edition="studio"] .certificate { background: #283f37; border-radius: 10px; }
-[data-edition="studio"] .certificate :is(.photo-upload,.upload-placeholder,.preview-image) { border-radius: 5px; }
-[data-edition="studio"] .certificate .upload-placeholder { background-color: #483d3c; }
+[data-edition="studio"] .certificate :is(.image-slot,.image-placeholder,.preview-image) { border-radius: 5px; }
+[data-edition="studio"] .certificate .image-placeholder { background-color: #483d3c; }
 [data-edition="studio"] .contact-section { background: linear-gradient(104deg,#183b30e8,#163b30b3), url('/art/studio.webp') center / cover; }
 
 @media (max-width: 760px) {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, createContext, useContext } from 'react'
 import type { CSSProperties, FormEvent, ReactNode } from 'react'
-import { ChevronLeft, ChevronRight, CirclePlus, Download, ExternalLink, ImagePlus, PencilLine, X, ZoomIn } from 'lucide-react'
+import { ChevronLeft, ChevronRight, CirclePlus, Download, ExternalLink, Image, PencilLine, X, ZoomIn } from 'lucide-react'
 
 export function useLocalText(key: string, initial = '') {
   const [value, setValue] = useState(() => {
@@ -15,82 +15,6 @@ export function useLocalText(key: string, initial = '') {
     } catch { return false }
   }
   return [value, update] as const
-}
-
-function imageStore(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open('khushbu-portfolio', 1)
-    request.onupgradeneeded = () => request.result.createObjectStore('images')
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error)
-  })
-}
-
-async function readImage(id: string): Promise<Blob | undefined> {
-  const db = await imageStore()
-  try {
-    return await new Promise((resolve, reject) => {
-      const request = db.transaction('images').objectStore('images').get(id)
-      request.onsuccess = () => resolve(request.result)
-      request.onerror = () => reject(request.error)
-    })
-  } finally { db.close() }
-}
-
-async function saveImage(id: string, file: File | null) {
-  const db = await imageStore()
-  try {
-    await new Promise<void>((resolve, reject) => {
-      const transaction = db.transaction('images', 'readwrite')
-      const images = transaction.objectStore('images')
-      if (file) images.put(file, id)
-      else images.delete(id)
-      transaction.oncomplete = () => resolve()
-      transaction.onabort = () => reject(transaction.error)
-    })
-  } finally { db.close() }
-}
-
-export function usePhoto(id: string, enabled = true) {
-  const [image, setImage] = useState<Blob>()
-  const [src, setSrc] = useState('')
-  const [status, setStatus] = useState('')
-  const [busy, setBusy] = useState(false)
-  useEffect(() => {
-    if (!enabled) return
-    let active = true
-    readImage(id).then(file => { if (active) setImage(file) }).catch(() => {})
-    return () => { active = false }
-  }, [id, enabled])
-  useEffect(() => {
-    if (!image) {
-      setSrc('')
-      return
-    }
-    const url = URL.createObjectURL(image)
-    setSrc(url)
-    return () => URL.revokeObjectURL(url)
-  }, [image])
-  async function update(file: File | null) {
-    setStatus('')
-    if (file && (!['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'image/gif'].includes(file.type) || file.size > 12 * 1024 * 1024)) {
-      setStatus('Choose a JPEG, PNG, WebP, AVIF or GIF of up to 12 MB.')
-      return
-    }
-    setBusy(true)
-    try {
-      if (file) {
-        const bitmap = await createImageBitmap(file)
-        bitmap.close()
-      }
-      await saveImage(id, file)
-      setImage(file ?? undefined)
-      setStatus(file ? 'Image saved in this browser.' : 'Image removed.')
-    } catch {
-      setStatus('The image could not be read or saved in this browser.')
-    } finally { setBusy(false) }
-  }
-  return { src, status, busy, update }
 }
 
 type Preview = { src: string; alt: string }
@@ -119,25 +43,13 @@ export function PreviewImage({ src, alt, className = '', label }: { src: string;
   </button>
 }
 
-export function PhotoUpload({ id, title, photo: assigned, empty }: { id: string; title: string; photo?: ReturnType<typeof usePhoto>; empty?: ReactNode }) {
-  const localPhoto = usePhoto(id, !assigned)
-  const photo = assigned ?? localPhoto
-  const input = useRef<HTMLInputElement>(null)
-  return <div className="photo-upload">
-    {photo.src ? <PreviewImage src={photo.src} alt={title} label="VIEW IMAGE" /> :
-      <button type="button" className="upload-placeholder" onClick={() => input.current?.click()} aria-label={'Add image for ' + title} data-cursor="ADD IMAGE" disabled={photo.busy}>
-        {empty ?? <ImagePlus size={25} strokeWidth={1.5} />}<span>Add image</span>
-      </button>}
-    <input ref={input} type="file" hidden accept="image/jpeg,image/png,image/webp,image/avif,image/gif" aria-label={'Select image for ' + title} onChange={event => {
-      const file = event.currentTarget.files?.[0]
-      if (file) void photo.update(file)
-      event.currentTarget.value = ''
-    }} />
-    {photo.src && <div className="upload-tools">
-      <button type="button" className="text-button" onClick={() => input.current?.click()} disabled={photo.busy}><PencilLine size={15} /> Replace image</button>
-      <button type="button" className="text-button" onClick={() => void photo.update(null)} disabled={photo.busy}>Remove</button>
-    </div>}
-    <p className="live-status" role="status">{photo.status}</p>
+export function ImageSlot({ src, title, empty }: { src?: string; title: string; empty?: ReactNode }) {
+  return <div className="image-slot">
+    {src ? <PreviewImage src={src} alt={title} label="VIEW IMAGE" /> :
+      <div className="image-placeholder">
+        <span aria-hidden="true">{empty ?? <Image size={25} strokeWidth={1.5} />}</span>
+        <span>Image pending</span>
+      </div>}
   </div>
 }
 

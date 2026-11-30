@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { Activity, Award, BarChart3, BrainCircuit, BriefcaseBusiness, ChartNoAxesCombined, ChevronLeft, ChevronRight, CircleCheck, ClipboardList, Compass, Download, CodeXml, GraduationCap, HandHeart, ImagePlus, ContactRound, Mail, Medal, Mic2, ScanLine, Sparkle, Trophy, UserRound } from 'lucide-react'
+import { Activity, Award, BarChart3, BrainCircuit, BriefcaseBusiness, ChartNoAxesCombined, ChevronLeft, ChevronRight, CircleCheck, ClipboardList, Compass, Download, CodeXml, GraduationCap, HandHeart, ContactRound, Mail, Medal, Mic2, ScanLine, Sparkle, Trophy, UserRound } from 'lucide-react'
 import { achievements, certificates, education, finance, hero, person, projects, skills } from './content'
-import { EvidenceLink, MetricChart, PhotoUpload, PreviewImage, SectionHeader, SlideControls, TextEditor, useCarouselScroll, usePhoto } from './ui'
+import { publishedImage } from './published-images'
+import { EvidenceLink, ImageSlot, MetricChart, PreviewImage, SectionHeader, SlideControls, TextEditor, useCarouselScroll } from './ui'
 
-export function Hero({ edition, portrait }: { edition: string; portrait: ReturnType<typeof usePhoto> }) {
+export function Hero({ edition, portrait }: { edition: string; portrait?: string }) {
   const [index, setIndex] = useState(0)
   const slide = hero[index]
-  const picture = portrait.src || (index === 2 ? '/art/eyewear.webp' : '/art/sculpture.webp')
+  const picture = portrait ?? (index === 2 ? '/art/eyewear.webp' : '/art/sculpture.webp')
   return <section id="home" className={'hero hero-' + index} data-hue={index === 1 ? '172' : index === 2 ? '40' : undefined} aria-roledescription="carousel" aria-label="Portfolio introduction">
     <span className="hero-orbit orbit-one" aria-hidden="true" /><span className="hero-orbit orbit-two" aria-hidden="true" />
     <div className="shell hero-shell">
@@ -22,14 +23,13 @@ export function Hero({ edition, portrait }: { edition: string; portrait: ReturnT
           <a href="#research" data-cursor="OPEN RESEARCH">Research</a><span aria-hidden="true" /><a href="#contact" data-cursor="CONTACT">Contact me</a>
         </div>
       </div>
-      <div className="hero-visual" aria-label={portrait.src ? 'Candidate portrait' : 'Portfolio artwork and portrait placeholder'}>
+      <div className="hero-visual" aria-label={portrait ? 'Candidate portrait' : 'Portfolio artwork and portrait placeholder'}>
         {edition === 'signal' && <div className="visual-terminal"><span><ScanLine size={18} /> Profile</span><span>MBA / 2028</span></div>}
         <div className="image-frame">
-          <img key={picture} src={picture} alt={portrait.src ? 'Khushbu Kumari Jha' : ''} fetchPriority="high" />
-          {!portrait.src && index === 0 && <a className="portrait-shortcut" href="#portrait" data-cursor="ADD PORTRAIT"><ImagePlus size={16} /> Add portrait</a>}
+          <img key={picture} src={picture} alt={portrait ? person.name : ''} fetchPriority="high" />
           {edition === 'signal' && <div className="image-scan" aria-hidden="true" />}
         </div>
-        <div className="visual-caption"><span>{person.name}</span><span>{index === 2 && !portrait.src ? 'Illustrative eyewear' : 'MBA candidate'}</span></div>
+        <div className="visual-caption"><span>{person.name}</span><span>{index === 2 && !portrait ? 'Illustrative eyewear' : 'MBA candidate'}</span></div>
       </div>
       <SlideControls index={index} names={hero.map(item => item.name)} onChange={setIndex} label="hero slide" />
     </div>
@@ -45,12 +45,12 @@ export function FocusStrip() {
   </div></div>
 }
 
-export function About({ portrait }: { portrait: ReturnType<typeof usePhoto> }) {
+export function About({ portrait }: { portrait?: string }) {
   return <section id="about" className="section shell" data-hue="158">
     <SectionHeader eyebrow="About me" title="Curiosity, backed by evidence." />
     <div className="about-grid reveal">
       <div id="portrait" className="portrait-panel surface">
-        <PhotoUpload id="portrait" title="Khushbu Kumari Jha’s portrait" photo={portrait} empty={<UserRound size={45} strokeWidth={1.15} />} />
+        <ImageSlot src={portrait} title="Khushbu Kumari Jha’s portrait" empty={<UserRound size={45} strokeWidth={1.15} />} />
         <p>{person.name} <span>Portrait</span></p>
       </div>
       <div className="about-copy">
@@ -227,10 +227,10 @@ export function Certificates() {
   const rail = useCarouselScroll(certificates.length)
   return <section id="certifications" className="section shell" data-hue="44">
     <SectionHeader eyebrow="Certifications & skill development" title="Learning in practice." />
-    <div className="gallery-toolbar"><p>Certificate images are saved in this browser and appear across the three designs on this site.</p><div className="slide-arrows"><button className="icon-button" disabled={rail.atStart} onClick={() => rail.move(-1)} aria-label="Previous certificates"><ChevronLeft size={20} /></button><button className="icon-button" disabled={rail.atEnd} onClick={() => rail.move(1)} aria-label="Next certificates"><ChevronRight size={20} /></button></div></div>
+    <div className="gallery-toolbar"><p>Open a published certificate image to enlarge it.</p><div className="slide-arrows"><button className="icon-button" disabled={rail.atStart} onClick={() => rail.move(-1)} aria-label="Previous certificates"><ChevronLeft size={20} /></button><button className="icon-button" disabled={rail.atEnd} onClick={() => rail.move(1)} aria-label="Next certificates"><ChevronRight size={20} /></button></div></div>
     <div className="certificate-rail" ref={rail.ref} onScroll={rail.sync} tabIndex={0} aria-label="Certificate gallery">
       {certificates.map(item => <article className="certificate surface" key={item.id}>
-        <PhotoUpload id={'cert-' + item.id} title={item.name + ' certificate'} empty={<Award size={44} strokeWidth={1.1} />} />
+        <ImageSlot src={publishedImage('cert-' + item.id)} title={item.name + ' certificate'} empty={<Award size={44} strokeWidth={1.1} />} />
         <p className="cert-issuer">{item.issuer}</p><h3>{item.name}</h3>
         <p className="cert-date">{item.date || 'Completion date to add'}</p><p>{item.skills}</p>
         {item.proof && <EvidenceLink href={item.proof}>View certificate evidence</EvidenceLink>}
@@ -249,7 +249,7 @@ export function Industry() {
     </div>
     <details className="editorial-detail reveal"><summary>Add internship, industry or hackathon evidence</summary><div className="pending-evidence">
       <div><p>Use this space for a verified role, dates, responsibilities and learning outcomes when evidence is available.</p><TextEditor id="industry-notes" title="Experience details" placeholder="Role, organisation, dates and what you contributed." /><TextEditor id="industry-link" title="Supporting evidence link" placeholder="https://…" link /></div>
-      <PhotoUpload id="industry-photo" title="Internship or competition proof" />
+      <ImageSlot src={publishedImage('industry-photo')} title="Internship or competition proof" />
     </div></details>
   </div></section>
 }
@@ -263,7 +263,7 @@ export function Achievements() {
         const Icon = icons[i]
         return <details id={item.id === 'olympiad' ? 'olympiad-proof' : undefined} className="achievement surface reveal" key={item.id}>
           <summary><span className="achievement-icon"><Icon size={24} /></span><span><span className="eyebrow">{item.type}</span><strong>{item.title}</strong></span></summary>
-          <div className="achievement-body"><div><p>{item.text}</p><EvidenceLink href={person.resume}>Résumé evidence</EvidenceLink><TextEditor id={item.id + '-link'} title="Supporting evidence link" placeholder="https://…" link /></div><PhotoUpload id={'achievement-' + item.id} title={item.title + ' evidence'} /></div>
+          <div className="achievement-body"><div><p>{item.text}</p><EvidenceLink href={person.resume}>Résumé evidence</EvidenceLink><TextEditor id={item.id + '-link'} title="Supporting evidence link" placeholder="https://…" link /></div><ImageSlot src={publishedImage('achievement-' + item.id)} title={item.title + ' evidence'} /></div>
         </details>
       })}
     </div>

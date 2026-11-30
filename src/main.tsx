@@ -8,11 +8,13 @@ import '@fontsource-variable/space-grotesk/wght.css'
 import '@fontsource-variable/manrope/wght.css'
 import { editions, navigation, person } from './content'
 import { About, Achievements, Certificates, Contact, Education, FocusStrip, Hero, Industry, Profiles, Projects, Research, Rubric, Skills } from './sections'
-import { LightboxProvider, useLocalText, usePhoto } from './ui'
+import { publishedImage } from './published-images'
+import { LightboxProvider, useLocalText } from './ui'
 import './style.css'
 import './editions.css'
 
 const edition = editions.find(item => location.pathname.split('/')[1] === item.id) ?? editions[0]
+const portrait = publishedImage('portrait')
 document.documentElement.dataset.edition = edition.id
 
 function EditionSelector() {
@@ -177,7 +179,6 @@ function Footer() {
 }
 
 function App() {
-  const portrait = usePhoto('portrait')
   const [github, setGithub] = useLocalText('github')
   const [email, setEmail] = useLocalText('email', person.email)
   const [linkedin, setLinkedin] = useLocalText('linkedin', person.linkedin)

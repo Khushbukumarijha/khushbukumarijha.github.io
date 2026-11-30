@@ -17,4 +17,8 @@ npm run dev
 
 This repository includes `.github/workflows/pages.yml`. Push it to the `main` branch, then set **Settings → Pages → Source** to **GitHub Actions**. For the root profile URL, the repository must be named `Khushbukumarijha.github.io`.
 
-Certificate photos and editable profile fields are saved in the visitor's browser through local browser storage. They are not uploaded to GitHub or a server.
+## Publish or replace portfolio images
+
+Upload your photos to [`src/portfolio-images/`](src/portfolio-images/README.md) and commit them to `main`. GitHub Actions publishes the same images in all three editions. Visitors can open the published images in the gallery. Only accounts with write access to your repository can publish replacements.
+
+Profile field edits are stored in the current browser.

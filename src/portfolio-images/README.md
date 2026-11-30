@@ -14,7 +14,8 @@ Use one image per filename stem. Supported lowercase extensions are `.jpg`, `.jp
 | `cert-excel.jpg` | Excel: Managing and Analyzing Data |
 | `cert-digital.jpg` | Digital Marketing Foundations |
 | `cert-dca.jpg` | Diploma in Computer Applications |
-| `cert-ey.jpg` | EY AI Workshop |
+| `cert-ey.jpg` | EY AI for Career Readiness |
+| `cert-debate-den.jpg` | Debate Den 2.0 participation |
 | `industry-photo.jpg` | Internship, industry or competition evidence |
 | `achievement-community.jpg` | Community health outreach |
 | `achievement-event.jpg` | College event hosting and coordination |

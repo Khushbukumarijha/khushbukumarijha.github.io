@@ -117,7 +117,6 @@ export const certificates = [
   { id: 'marketing', name: 'Marketing Analytics Foundations', issuer: 'LinkedIn Learning', date: '7 September 2026', skills: 'Marketing analytics', proof: 'https://drive.google.com/file/d/15WuLD-EI3cHOwgh1ojLJ5mVibF8Qqysc/view' },
   { id: 'excel', name: 'Excel: Managing and Analyzing Data', issuer: 'LinkedIn Learning', date: '20 November 2026', skills: 'Data analysis · Data management · Microsoft Excel', proof: 'https://drive.google.com/drive/folders/1nGS-ypVi0So9u85jtVt0O1pVrH2Cq8fo' },
   { id: 'digital', name: 'Digital Marketing: Foundations, Funnels, and AI-Enhanced Campaign Strategy by Adobe', issuer: 'LinkedIn Learning', date: '21 November 2026', skills: 'Digital marketing · Adobe Firefly · Generative AI for marketing', proof: 'https://drive.google.com/file/d/17XYlROB5jv0E4Oq1WohzhnRDUJ4tPkke/view' },
-  { id: 'dca', name: 'Diploma in Computer Applications (DCA)', issuer: 'Vision Tech Computers', date: '', skills: 'Computer applications', proof: '' },
 ]
 
 export const achievements = [
